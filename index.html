@@ -1,0 +1,1912 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Luna Vellata — atmospheric objects, handmade candles, and refined styling for hospitality, real estate, and elevated living." />
+<meta name="theme-color" content="#F5EFE6" />
+<title>Luna Vellata — Atmospheric Objects & Styling for Elevated Living</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@200;300;400;500&display=swap" rel="stylesheet" />
+
+<style>
+/* =========================================================
+   LUNA VELLATA — Visual System
+   Refined, editorial, atmospheric, intentional
+   ========================================================= */
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+:root {
+  /* Palette — quiet luxury, candlelight, old-world interiors */
+  --ivory:   #F5EFE6;   /* primary background */
+  --cream:   #EFE7DA;   /* secondary surface */
+  --linen:   #E8DFD0;   /* tertiary surface */
+  --bone:    #DCD3C4;   /* soft borders */
+  --sand:    #C8B9A4;   /* muted accent */
+  --taupe:   #A89684;   /* supporting muted */
+  --clay:    #8B7461;   /* muted text accent */
+  --walnut:  #3D2E22;   /* primary text */
+  --ink:     #1A1410;   /* high-contrast text */
+  --gold:    #B89968;   /* antique brass */
+  --candle:  #D4B888;   /* warm glow */
+
+  /* Typography */
+  --serif:   'Cormorant Garamond', 'Garamond', Georgia, serif;
+  --sans:    'Inter', system-ui, -apple-system, sans-serif;
+
+  /* Rhythm */
+  --pad-section: clamp(4rem, 9vw, 9rem);
+  --pad-side:    clamp(1.5rem, 6vw, 6rem);
+  --tracking-loose: 0.32em;
+  --tracking-mid:   0.22em;
+  --tracking-tight: 0.12em;
+}
+
+html { scroll-behavior:smooth; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; }
+body {
+  background:var(--ivory);
+  color:var(--walnut);
+  font-family:var(--sans);
+  font-weight:300;
+  font-size:16px;
+  line-height:1.6;
+  overflow-x:hidden;
+}
+
+::selection { background:var(--candle); color:var(--ink); }
+::-webkit-scrollbar { width:4px; }
+::-webkit-scrollbar-track { background:var(--cream); }
+::-webkit-scrollbar-thumb { background:var(--taupe); }
+
+img { max-width:100%; display:block; }
+a { color:inherit; text-decoration:none; cursor:pointer; }
+button { background:none; border:none; cursor:pointer; font:inherit; color:inherit; }
+
+/* =========================================================
+   TYPOGRAPHY
+   ========================================================= */
+h1, h2, h3, h4 { font-family:var(--serif); font-weight:300; color:var(--ink); line-height:1.1; }
+h1 { font-size:clamp(2.6rem, 6.5vw, 5.5rem); letter-spacing:-0.01em; }
+h2 { font-size:clamp(2rem, 4.5vw, 3.8rem); letter-spacing:-0.005em; }
+h3 { font-size:clamp(1.4rem, 2.5vw, 2.2rem); }
+h4 { font-size:1.15rem; letter-spacing:0.02em; }
+
+.eyebrow {
+  font-family:var(--sans);
+  font-size:0.7rem;
+  font-weight:400;
+  letter-spacing:var(--tracking-loose);
+  text-transform:uppercase;
+  color:var(--clay);
+}
+
+.lede {
+  font-family:var(--serif);
+  font-weight:300;
+  font-style:italic;
+  font-size:clamp(1.1rem, 1.8vw, 1.5rem);
+  line-height:1.55;
+  color:var(--clay);
+  max-width:42rem;
+}
+
+p { font-size:0.97rem; line-height:1.75; color:var(--walnut); max-width:38rem; }
+
+/* =========================================================
+   NAVIGATION
+   ========================================================= */
+#nav {
+  position:fixed; top:0; left:0; right:0; z-index:300;
+  display:flex; justify-content:space-between; align-items:center;
+  padding:1.6rem var(--pad-side);
+  transition:background 0.5s ease, padding 0.4s ease, border-color 0.5s ease;
+  border-bottom:1px solid transparent;
+}
+#nav.scrolled {
+  background:rgba(245, 239, 230, 0.92);
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+  padding:1rem var(--pad-side);
+  border-bottom:1px solid rgba(168, 150, 132, 0.22);
+}
+
+.nav-logo {
+  font-family:var(--serif);
+  font-size:1.35rem;
+  font-weight:400;
+  letter-spacing:0.18em;
+  color:var(--ink);
+  text-transform:uppercase;
+}
+
+.nav-links {
+  display:flex; gap:2.6rem; align-items:center;
+  list-style:none;
+}
+.nav-links a {
+  font-family:var(--sans);
+  font-size:0.72rem;
+  font-weight:400;
+  letter-spacing:var(--tracking-mid);
+  text-transform:uppercase;
+  color:var(--walnut);
+  position:relative;
+  padding:0.3rem 0;
+  transition:color 0.3s ease;
+}
+.nav-links a::after {
+  content:""; position:absolute; left:0; right:0; bottom:-2px;
+  height:0.5px; background:var(--clay); transform:scaleX(0);
+  transform-origin:left; transition:transform 0.4s ease;
+}
+.nav-links a:hover { color:var(--ink); }
+.nav-links a:hover::after { transform:scaleX(1); }
+.nav-links a.active { color:var(--ink); }
+.nav-links a.active::after { transform:scaleX(1); }
+
+.nav-circle {
+  border:0.5px solid var(--clay);
+  padding:0.6rem 1.4rem;
+  border-radius:999px;
+  transition:all 0.4s ease;
+}
+.nav-circle:hover { background:var(--ink); color:var(--ivory); border-color:var(--ink); }
+.nav-circle::after { display:none !important; }
+
+.nav-toggle { display:none; flex-direction:column; gap:5px; padding:0.5rem; }
+.nav-toggle span { width:22px; height:0.5px; background:var(--ink); transition:all 0.3s ease; }
+.nav-toggle.open span:nth-child(1) { transform:translateY(5.5px) rotate(45deg); }
+.nav-toggle.open span:nth-child(2) { opacity:0; }
+.nav-toggle.open span:nth-child(3) { transform:translateY(-5.5px) rotate(-45deg); }
+
+@media (max-width: 900px) {
+  .nav-links {
+    position:fixed; top:0; right:-100%;
+    width:min(85%, 380px); height:100vh;
+    flex-direction:column; justify-content:center; align-items:flex-start;
+    background:var(--ivory);
+    padding:4rem 2.5rem;
+    gap:1.8rem;
+    transition:right 0.5s cubic-bezier(0.7, 0, 0.3, 1);
+    border-left:1px solid var(--bone);
+  }
+  .nav-links.open { right:0; }
+  .nav-links a { font-size:0.85rem; }
+  .nav-toggle { display:flex; z-index:301; }
+}
+
+/* =========================================================
+   PAGES
+   ========================================================= */
+.page { display:none; min-height:100vh; }
+.page.active { display:block; animation:fadeIn 0.8s ease; }
+@keyframes fadeIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+
+section { padding:var(--pad-section) var(--pad-side); }
+.section-tight { padding:calc(var(--pad-section) * 0.7) var(--pad-side); }
+
+.container { max-width:1400px; margin:0 auto; }
+.container-narrow { max-width:900px; margin:0 auto; }
+
+/* =========================================================
+   IMAGE PLACEHOLDERS
+   When ready, swap the .img-placeholder div for <img src="images/LV-XX.jpg" alt="..." />
+   The aspect-ratio is preserved by data-ratio attributes.
+   ========================================================= */
+.img-placeholder {
+  position:relative;
+  width:100%;
+  background:
+    linear-gradient(135deg, rgba(220, 211, 196, 0.55) 0%, rgba(232, 223, 208, 0.85) 50%, rgba(200, 185, 164, 0.45) 100%),
+    var(--linen);
+  overflow:hidden;
+  display:flex;
+  align-items:flex-end;
+  justify-content:flex-start;
+}
+.img-placeholder::before {
+  content:"";
+  position:absolute; inset:1.2rem;
+  border:0.5px solid rgba(139, 116, 97, 0.25);
+  pointer-events:none;
+}
+.img-placeholder::after {
+  content:"";
+  position:absolute; top:50%; left:50%;
+  width:34px; height:34px;
+  transform:translate(-50%, -50%) rotate(45deg);
+  border:0.5px solid rgba(139, 116, 97, 0.35);
+}
+.img-placeholder[data-ratio="16-9"]  { aspect-ratio:16/9; }
+.img-placeholder[data-ratio="3-2"]   { aspect-ratio:3/2; }
+.img-placeholder[data-ratio="4-3"]   { aspect-ratio:4/3; }
+.img-placeholder[data-ratio="1-1"]   { aspect-ratio:1/1; }
+.img-placeholder[data-ratio="4-5"]   { aspect-ratio:4/5; }
+.img-placeholder[data-ratio="3-4"]   { aspect-ratio:3/4; }
+.img-placeholder[data-ratio="2-3"]   { aspect-ratio:2/3; }
+.img-placeholder[data-ratio="9-16"]  { aspect-ratio:9/16; }
+.img-placeholder[data-ratio="hero"]  { aspect-ratio:21/9; min-height:78vh; }
+
+.placeholder-label {
+  position:absolute;
+  bottom:1.6rem; left:1.6rem;
+  font-family:var(--sans);
+  font-size:0.6rem;
+  font-weight:400;
+  letter-spacing:var(--tracking-loose);
+  text-transform:uppercase;
+  color:var(--clay);
+  opacity:0.7;
+  z-index:2;
+}
+
+/* =========================================================
+   BUTTONS / LINKS
+   ========================================================= */
+.btn {
+  display:inline-flex; align-items:center; gap:0.8rem;
+  padding:1rem 2rem;
+  font-family:var(--sans);
+  font-size:0.7rem;
+  font-weight:400;
+  letter-spacing:var(--tracking-mid);
+  text-transform:uppercase;
+  border:0.5px solid var(--ink);
+  color:var(--ink);
+  background:transparent;
+  transition:all 0.5s ease;
+  cursor:pointer;
+}
+.btn:hover { background:var(--ink); color:var(--ivory); }
+
+.btn-ghost {
+  border-color:var(--clay);
+  color:var(--clay);
+}
+.btn-ghost:hover { background:var(--clay); color:var(--ivory); border-color:var(--clay); }
+
+.btn-light {
+  border-color:var(--ivory);
+  color:var(--ivory);
+}
+.btn-light:hover { background:var(--ivory); color:var(--ink); }
+
+.link-quiet {
+  display:inline-flex; align-items:center; gap:0.6rem;
+  font-family:var(--sans);
+  font-size:0.7rem;
+  letter-spacing:var(--tracking-mid);
+  text-transform:uppercase;
+  color:var(--ink);
+  padding-bottom:0.3rem;
+  border-bottom:0.5px solid var(--clay);
+  transition:gap 0.4s ease, border-color 0.4s ease;
+}
+.link-quiet:hover { gap:1rem; border-color:var(--ink); }
+
+/* =========================================================
+   HOMEPAGE — HERO
+   ========================================================= */
+.hero {
+  position:relative;
+  min-height:100vh;
+  display:flex; flex-direction:column; justify-content:flex-end;
+  padding:6rem var(--pad-side) 4rem;
+  overflow:hidden;
+}
+.hero-img {
+  position:absolute; inset:0;
+  z-index:0;
+}
+.hero-img .img-placeholder {
+  height:100%;
+  aspect-ratio:auto;
+}
+.hero-img::after {
+  content:"";
+  position:absolute; inset:0;
+  background:linear-gradient(180deg, rgba(26,20,16,0.0) 0%, rgba(26,20,16,0.0) 50%, rgba(245,239,230,0.5) 100%);
+  pointer-events:none;
+}
+.hero-content {
+  position:relative; z-index:2;
+  max-width:900px;
+}
+.hero-eyebrow { color:var(--clay); margin-bottom:2rem; }
+.hero h1 {
+  font-style:italic;
+  font-weight:300;
+  margin-bottom:1.8rem;
+  color:var(--ink);
+}
+.hero h1 em { font-style:normal; }
+.hero-sub {
+  font-family:var(--serif);
+  font-size:clamp(1.05rem, 1.5vw, 1.3rem);
+  font-weight:300;
+  color:var(--walnut);
+  max-width:38rem;
+  margin-bottom:2.6rem;
+  line-height:1.6;
+}
+.hero-actions { display:flex; gap:1.2rem; flex-wrap:wrap; }
+
+/* =========================================================
+   SECTION HEADERS
+   ========================================================= */
+.section-head {
+  display:flex; justify-content:space-between; align-items:flex-end;
+  margin-bottom:4rem; gap:2rem;
+  flex-wrap:wrap;
+}
+.section-head h2 { max-width:32rem; }
+.section-head .eyebrow { margin-bottom:1rem; display:block; }
+
+.section-intro {
+  max-width:54rem;
+  margin:0 auto 5rem;
+  text-align:center;
+}
+.section-intro .eyebrow { margin-bottom:1.4rem; display:block; }
+.section-intro h2 { margin-bottom:1.6rem; }
+.section-intro .lede { margin:0 auto; }
+
+.divider {
+  width:60px; height:0.5px; background:var(--clay);
+  margin:2rem auto;
+}
+
+/* =========================================================
+   CANDLES GRID (Homepage feature + Shop)
+   ========================================================= */
+.candle-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));
+  gap:3rem 2.4rem;
+}
+.candle-card {
+  cursor:default;
+  transition:opacity 0.4s ease;
+}
+.candle-card .img-wrap { overflow:hidden; margin-bottom:1.4rem; }
+.candle-card .img-placeholder { transition:transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.candle-card:hover .img-placeholder { transform:scale(1.03); }
+.candle-meta {
+  display:flex; justify-content:space-between; align-items:baseline;
+  gap:1rem;
+}
+.candle-name {
+  font-family:var(--serif);
+  font-size:1.25rem;
+  font-weight:400;
+  color:var(--ink);
+}
+.candle-note {
+  font-family:var(--sans);
+  font-size:0.7rem;
+  letter-spacing:var(--tracking-tight);
+  color:var(--clay);
+  text-transform:uppercase;
+}
+.candle-desc {
+  font-size:0.85rem;
+  color:var(--clay);
+  margin-top:0.5rem;
+  font-style:italic;
+  font-family:var(--serif);
+}
+.coming-soon-tag {
+  display:inline-block;
+  font-family:var(--sans);
+  font-size:0.55rem;
+  letter-spacing:0.35em;
+  text-transform:uppercase;
+  color:var(--ivory);
+  background:var(--walnut);
+  padding:0.35rem 0.85rem;
+  margin-top:0.7rem;
+}
+.coming-soon-tag.muted {
+  background:transparent; color:var(--clay);
+  border:0.5px solid var(--bone);
+}
+
+/* =========================================================
+   OBJECTS — Editorial alternating layout
+   ========================================================= */
+.objects-grid {
+  display:grid;
+  grid-template-columns:repeat(12, 1fr);
+  gap:2.4rem;
+}
+.object-1 { grid-column:1 / span 7; }
+.object-2 { grid-column:8 / span 5; align-self:end; }
+.object-3 { grid-column:1 / span 5; }
+.object-4 { grid-column:6 / span 7; align-self:start; }
+.object-5 { grid-column:3 / span 8; }
+
+.object-card .img-wrap { overflow:hidden; margin-bottom:1.2rem; }
+.object-card .img-placeholder { transition:transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.object-card:hover .img-placeholder { transform:scale(1.02); }
+.object-card .candle-meta { margin-top:0.3rem; }
+
+@media (max-width: 900px) {
+  .objects-grid { grid-template-columns:1fr; }
+  .object-1, .object-2, .object-3, .object-4, .object-5 { grid-column:1 / -1; }
+}
+
+/* =========================================================
+   STYLING & STAGING SERVICES
+   ========================================================= */
+.services-block {
+  background:var(--cream);
+  margin:0 calc(var(--pad-side) * -1);
+  padding:var(--pad-section) var(--pad-side);
+}
+.services-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:5rem;
+  align-items:center;
+}
+.services-list {
+  list-style:none;
+  margin-top:2.5rem;
+  border-top:0.5px solid var(--bone);
+}
+.services-list li {
+  padding:1.4rem 0;
+  border-bottom:0.5px solid var(--bone);
+  display:flex; justify-content:space-between; align-items:center;
+  gap:2rem;
+}
+.services-list .service-name {
+  font-family:var(--serif);
+  font-size:1.15rem;
+  color:var(--ink);
+}
+.services-list .service-meta {
+  font-size:0.65rem;
+  letter-spacing:var(--tracking-mid);
+  text-transform:uppercase;
+  color:var(--clay);
+}
+@media (max-width: 900px) {
+  .services-grid { grid-template-columns:1fr; gap:3rem; }
+}
+
+/* =========================================================
+   BUNDLES
+   ========================================================= */
+.bundles-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));
+  gap:2.4rem;
+}
+.bundle-card {
+  background:var(--cream);
+  padding:2.4rem 2rem;
+  border:0.5px solid var(--bone);
+  transition:background 0.5s ease, border-color 0.5s ease;
+}
+.bundle-card:hover { background:var(--linen); border-color:var(--sand); }
+.bundle-card .img-wrap { margin:-2.4rem -2rem 2rem; overflow:hidden; }
+.bundle-name {
+  font-family:var(--serif);
+  font-size:1.5rem;
+  color:var(--ink);
+  margin-bottom:0.5rem;
+}
+.bundle-tag {
+  font-size:0.6rem; letter-spacing:var(--tracking-loose);
+  text-transform:uppercase; color:var(--gold);
+  margin-bottom:1.2rem;
+}
+.bundle-desc {
+  font-family:var(--serif);
+  font-style:italic;
+  font-size:0.95rem;
+  color:var(--clay);
+  line-height:1.6;
+  margin-bottom:1.6rem;
+}
+
+/* =========================================================
+   JOURNAL
+   ========================================================= */
+.journal-grid {
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  gap:3rem 2.4rem;
+}
+.journal-card { cursor:default; }
+.journal-card .img-wrap { overflow:hidden; margin-bottom:1.6rem; }
+.journal-card .img-placeholder { transition:transform 1.2s ease; }
+.journal-card:hover .img-placeholder { transform:scale(1.02); }
+.journal-date {
+  font-size:0.6rem; letter-spacing:var(--tracking-loose);
+  text-transform:uppercase; color:var(--clay);
+  margin-bottom:0.8rem;
+}
+.journal-title {
+  font-family:var(--serif);
+  font-size:1.4rem;
+  font-weight:400;
+  color:var(--ink);
+  margin-bottom:0.7rem;
+  line-height:1.3;
+}
+.journal-excerpt {
+  font-family:var(--serif);
+  font-size:0.95rem;
+  font-style:italic;
+  color:var(--clay);
+  line-height:1.6;
+}
+@media (max-width:900px){ .journal-grid { grid-template-columns:1fr; gap:3rem; } }
+
+/* =========================================================
+   ABOUT
+   ========================================================= */
+.about-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:5rem;
+  align-items:center;
+}
+.about-grid h2 { margin-bottom:2rem; }
+.about-grid p { margin-bottom:1.4rem; }
+@media (max-width: 900px) {
+  .about-grid { grid-template-columns:1fr; gap:3rem; }
+}
+
+/* =========================================================
+   NEWSLETTER / INNER CIRCLE
+   ========================================================= */
+.newsletter {
+  background:var(--ink);
+  color:var(--ivory);
+  margin:0 calc(var(--pad-side) * -1);
+  padding:var(--pad-section) var(--pad-side);
+  text-align:center;
+}
+.newsletter h2 { color:var(--ivory); margin-bottom:1.4rem; }
+.newsletter .eyebrow { color:var(--candle); }
+.newsletter .lede { color:var(--bone); margin:0 auto 2.6rem; }
+.newsletter-form {
+  display:flex; gap:0;
+  max-width:520px;
+  margin:0 auto;
+  border-bottom:0.5px solid var(--bone);
+}
+.newsletter-form input {
+  flex:1;
+  background:transparent;
+  border:none;
+  outline:none;
+  padding:1rem 0.5rem;
+  color:var(--ivory);
+  font-family:var(--sans);
+  font-size:0.9rem;
+  letter-spacing:0.02em;
+}
+.newsletter-form input::placeholder { color:var(--sand); }
+.newsletter-form button {
+  padding:1rem 1.4rem;
+  font-family:var(--sans);
+  font-size:0.7rem;
+  letter-spacing:var(--tracking-mid);
+  text-transform:uppercase;
+  color:var(--candle);
+  transition:color 0.3s ease;
+}
+.newsletter-form button:hover { color:var(--ivory); }
+.newsletter-note {
+  font-size:0.7rem;
+  letter-spacing:0.1em;
+  color:var(--sand);
+  margin-top:1.4rem;
+  font-family:var(--serif);
+  font-style:italic;
+}
+
+/* =========================================================
+   SHOP PAGE
+   ========================================================= */
+.shop-header {
+  padding:10rem var(--pad-side) 4rem;
+  text-align:center;
+  border-bottom:0.5px solid var(--bone);
+}
+.shop-header h1 { margin-bottom:1.4rem; font-style:italic; }
+.shop-header .lede { margin:0 auto; }
+
+.category-nav {
+  display:flex; justify-content:center; flex-wrap:wrap;
+  gap:2.2rem;
+  padding:2.4rem var(--pad-side);
+  border-bottom:0.5px solid var(--bone);
+  position:sticky; top:0; background:var(--ivory); z-index:50;
+}
+.category-nav a {
+  font-family:var(--sans);
+  font-size:0.68rem;
+  letter-spacing:var(--tracking-mid);
+  text-transform:uppercase;
+  color:var(--walnut);
+  padding:0.5rem 0;
+  border-bottom:0.5px solid transparent;
+  transition:all 0.3s ease;
+}
+.category-nav a:hover, .category-nav a.active { color:var(--ink); border-color:var(--ink); }
+
+.category-block {
+  padding:var(--pad-section) var(--pad-side);
+  border-bottom:0.5px solid var(--bone);
+}
+.category-block:last-child { border-bottom:none; }
+.category-head { text-align:center; margin-bottom:4rem; }
+.category-head .eyebrow { display:block; margin-bottom:1rem; }
+.category-head h2 { margin-bottom:1.2rem; }
+.category-head .lede { margin:0 auto; font-size:1.05rem; }
+.category-head .coming-soon-tag { margin-top:1.4rem; }
+
+/* =========================================================
+   STYLING PAGE
+   ========================================================= */
+.styling-hero {
+  position:relative;
+  min-height:80vh;
+  display:flex; align-items:center;
+  padding:6rem var(--pad-side) 4rem;
+  overflow:hidden;
+}
+.styling-hero .img-placeholder {
+  position:absolute; inset:0;
+  aspect-ratio:auto; height:100%;
+  z-index:0;
+}
+.styling-hero::before {
+  content:""; position:absolute; inset:0;
+  background:linear-gradient(90deg, rgba(245,239,230,0.92) 0%, rgba(245,239,230,0.5) 60%, rgba(245,239,230,0) 100%);
+  z-index:1;
+}
+.styling-hero-content {
+  position:relative; z-index:2;
+  max-width:640px;
+}
+.styling-services {
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));
+  gap:3rem;
+  margin-top:5rem;
+}
+.styling-service {
+  border-top:0.5px solid var(--bone);
+  padding-top:1.6rem;
+}
+.styling-service .num {
+  font-family:var(--serif);
+  font-style:italic;
+  font-size:1rem;
+  color:var(--gold);
+  margin-bottom:1rem;
+}
+.styling-service h3 { margin-bottom:1rem; font-size:1.5rem; }
+.styling-service p { font-size:0.92rem; }
+
+.process-block {
+  background:var(--cream);
+  margin:0 calc(var(--pad-side) * -1);
+  padding:var(--pad-section) var(--pad-side);
+}
+.process-grid {
+  display:grid;
+  grid-template-columns:repeat(4, 1fr);
+  gap:3rem;
+  margin-top:4rem;
+}
+.process-step .num {
+  font-family:var(--serif);
+  font-style:italic;
+  font-size:2rem;
+  color:var(--gold);
+  margin-bottom:1rem;
+}
+.process-step h4 { margin-bottom:0.8rem; }
+.process-step p { font-size:0.88rem; }
+@media (max-width:900px){ .process-grid { grid-template-columns:1fr 1fr; gap:2rem; } }
+@media (max-width:560px){ .process-grid { grid-template-columns:1fr; } }
+
+/* =========================================================
+   JOURNAL PAGE
+   ========================================================= */
+.journal-feature {
+  display:grid;
+  grid-template-columns:1.4fr 1fr;
+  gap:5rem;
+  align-items:center;
+  margin-bottom:6rem;
+}
+@media (max-width:900px){ .journal-feature { grid-template-columns:1fr; gap:2.4rem; } }
+
+/* =========================================================
+   ABOUT PAGE
+   ========================================================= */
+.about-hero { padding:10rem var(--pad-side) var(--pad-section); text-align:center; }
+.about-hero h1 { margin-bottom:2rem; font-style:italic; }
+.about-hero .lede { margin:0 auto; }
+
+.about-portrait {
+  max-width:1200px;
+  margin:0 auto var(--pad-section);
+  padding:0 var(--pad-side);
+}
+.about-text-block {
+  max-width:680px;
+  margin:0 auto;
+  padding:0 var(--pad-side);
+}
+.about-text-block p { margin-bottom:1.6rem; max-width:none; }
+.about-text-block .pull-quote {
+  font-family:var(--serif);
+  font-style:italic;
+  font-size:clamp(1.3rem, 2.2vw, 1.8rem);
+  color:var(--clay);
+  line-height:1.5;
+  text-align:center;
+  margin:4rem 0;
+  padding:3rem 0;
+  border-top:0.5px solid var(--bone);
+  border-bottom:0.5px solid var(--bone);
+}
+
+.values-grid {
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  gap:3rem;
+  margin-top:5rem;
+}
+.value-item h4 {
+  font-family:var(--serif);
+  font-style:italic;
+  font-size:1.4rem;
+  color:var(--ink);
+  margin-bottom:1rem;
+}
+.value-item p { font-size:0.9rem; }
+@media (max-width:900px){ .values-grid { grid-template-columns:1fr; } }
+
+/* =========================================================
+   CONTACT PAGE
+   ========================================================= */
+.contact-hero {
+  padding:10rem var(--pad-side) var(--pad-section);
+  text-align:center;
+}
+.contact-hero h1 { margin-bottom:1.4rem; font-style:italic; }
+.contact-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:5rem;
+  max-width:1200px;
+  margin:0 auto;
+  padding:0 var(--pad-side) var(--pad-section);
+}
+.contact-form { display:flex; flex-direction:column; gap:1.6rem; }
+.form-group { display:flex; flex-direction:column; gap:0.5rem; }
+.form-group label {
+  font-size:0.6rem;
+  letter-spacing:var(--tracking-loose);
+  text-transform:uppercase;
+  color:var(--clay);
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+  padding:0.9rem 0;
+  background:transparent;
+  border:none;
+  border-bottom:0.5px solid var(--clay);
+  font-family:var(--sans);
+  font-size:0.95rem;
+  color:var(--ink);
+  outline:none;
+  transition:border-color 0.3s ease;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus { border-color:var(--ink); }
+.form-group textarea { min-height:100px; resize:vertical; }
+
+.contact-info { display:flex; flex-direction:column; gap:2.5rem; }
+.contact-info-item .eyebrow { display:block; margin-bottom:0.6rem; }
+.contact-info-item p { font-family:var(--serif); font-size:1.1rem; color:var(--ink); margin-bottom:0; }
+@media (max-width:900px) {
+  .contact-grid { grid-template-columns:1fr; gap:3rem; }
+}
+
+/* =========================================================
+   INNER CIRCLE PAGE
+   ========================================================= */
+.inner-hero {
+  background:var(--ink);
+  color:var(--ivory);
+  padding:10rem var(--pad-side) var(--pad-section);
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+.inner-hero h1 { color:var(--ivory); font-style:italic; margin-bottom:1.6rem; }
+.inner-hero .eyebrow { color:var(--candle); margin-bottom:1.4rem; display:block; }
+.inner-hero .lede { color:var(--bone); margin:0 auto; }
+
+.benefits-grid {
+  display:grid;
+  grid-template-columns:repeat(2, 1fr);
+  gap:3rem 4rem;
+  max-width:1100px;
+  margin:0 auto;
+  padding:var(--pad-section) var(--pad-side);
+}
+.benefit { border-top:0.5px solid var(--bone); padding-top:1.6rem; }
+.benefit .num {
+  font-family:var(--serif);
+  font-style:italic;
+  font-size:1.3rem;
+  color:var(--gold);
+  margin-bottom:1rem;
+}
+.benefit h4 { margin-bottom:0.8rem; font-size:1.3rem; }
+.benefit p { font-size:0.9rem; }
+@media (max-width:760px){ .benefits-grid { grid-template-columns:1fr; gap:2.6rem; } }
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+footer {
+  background:var(--ink);
+  color:var(--bone);
+  padding:var(--pad-section) var(--pad-side) 2.5rem;
+  margin-top:0;
+}
+.footer-grid {
+  display:grid;
+  grid-template-columns:1.4fr 1fr 1fr 1fr;
+  gap:4rem;
+  margin-bottom:5rem;
+}
+.footer-brand .nav-logo { color:var(--ivory); font-size:1.5rem; }
+.footer-brand p { color:var(--bone); margin-top:1.4rem; font-family:var(--serif); font-style:italic; max-width:22rem; }
+.footer-col h5 {
+  font-family:var(--sans);
+  font-size:0.65rem;
+  letter-spacing:var(--tracking-loose);
+  text-transform:uppercase;
+  color:var(--candle);
+  margin-bottom:1.6rem;
+  font-weight:400;
+}
+.footer-col ul { list-style:none; display:flex; flex-direction:column; gap:0.8rem; }
+.footer-col a {
+  font-size:0.85rem;
+  color:var(--bone);
+  letter-spacing:0.02em;
+  transition:color 0.3s ease;
+}
+.footer-col a:hover { color:var(--ivory); }
+.footer-bottom {
+  border-top:0.5px solid rgba(220,211,196,0.12);
+  padding-top:2rem;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font-size:0.7rem;
+  letter-spacing:0.1em;
+  color:var(--sand);
+  flex-wrap:wrap;
+  gap:1rem;
+}
+@media (max-width:900px){ .footer-grid { grid-template-columns:1fr 1fr; gap:3rem; } }
+@media (max-width:560px){ .footer-grid { grid-template-columns:1fr; gap:2.4rem; } }
+
+/* =========================================================
+   SCROLL ANIMATIONS
+   ========================================================= */
+.reveal {
+  opacity:0;
+  transform:translateY(24px);
+  transition:opacity 1s ease, transform 1s ease;
+}
+.reveal.in { opacity:1; transform:translateY(0); }
+
+/* =========================================================
+   MOBILE TWEAKS
+   ========================================================= */
+@media (max-width: 700px) {
+  .section-head { flex-direction:column; align-items:flex-start; gap:1rem; }
+  .objects-grid { gap:2rem; }
+  .candle-grid { gap:2.4rem 1.4rem; }
+  .hero { padding-bottom:3rem; }
+  .hero-actions { width:100%; }
+  .hero-actions .btn { flex:1; justify-content:center; padding:0.9rem 1rem; font-size:0.65rem; }
+  .services-list li { flex-direction:column; align-items:flex-start; gap:0.5rem; }
+  .category-nav { gap:1.2rem; padding:1.4rem var(--pad-side); overflow-x:auto; justify-content:flex-start; }
+  .category-nav a { white-space:nowrap; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- ===================== NAV ===================== -->
+<nav id="nav">
+  <a class="nav-logo" onclick="showPage('home')">Luna Vellata</a>
+
+  <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+
+  <ul class="nav-links" id="navLinks">
+    <li><a data-page="home" onclick="showPage('home')">Home</a></li>
+    <li><a data-page="shop" onclick="showPage('shop')">Shop</a></li>
+    <li><a data-page="styling" onclick="showPage('styling')">Styling &amp; Staging</a></li>
+    <li><a data-page="journal" onclick="showPage('journal')">Journal</a></li>
+    <li><a data-page="about" onclick="showPage('about')">About</a></li>
+    <li><a data-page="contact" onclick="showPage('contact')">Contact</a></li>
+    <li><a class="nav-circle" data-page="inner-circle" onclick="showPage('inner-circle')">Inner Circle</a></li>
+  </ul>
+</nav>
+
+<main>
+
+<!-- ===================================================================
+     HOME
+     =================================================================== -->
+<div class="page active" id="page-home">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-img">
+      <div class="img-placeholder" data-ratio="hero">
+        <span class="placeholder-label">LV-01 — Hero · Candlelit dining interior</span>
+      </div>
+    </div>
+    <div class="hero-content">
+      <span class="eyebrow hero-eyebrow">Atmospheric Objects · Considered Spaces</span>
+      <h1>A quiet world,<br /><em>composed in candlelight.</em></h1>
+      <p class="hero-sub">Luna Vellata is a styling studio and atelier of handmade objects — candles, linens, vintage finds, and curated bundles for homes, hotels, and the spaces between.</p>
+      <div class="hero-actions">
+        <a class="btn" onclick="showPage('shop')">Enter the Shop</a>
+        <a class="btn btn-ghost" onclick="showPage('styling')">Styling &amp; Staging</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED CANDLES -->
+  <section>
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Featured · No. 01</span>
+          <h2>The Botanical Candle Collection</h2>
+        </div>
+        <p class="lede">Hand-poured in small batches, set with lavender, rose, and the soft herbs of an old garden.</p>
+      </div>
+
+      <div class="candle-grid">
+        <article class="candle-card">
+          <div class="img-wrap">
+            <div class="img-placeholder" data-ratio="3-4">
+              <span class="placeholder-label">LV-02 — Lavender Taper Set</span>
+            </div>
+          </div>
+          <div class="candle-meta">
+            <span class="candle-name">Lavender Taper Set</span>
+            <span class="candle-note">No. 02</span>
+          </div>
+          <p class="candle-desc">A pair of long-burning tapers for unhurried evenings.</p>
+          <span class="coming-soon-tag muted">Available Summer 2026</span>
+        </article>
+
+        <article class="candle-card">
+          <div class="img-wrap">
+            <div class="img-placeholder" data-ratio="3-4">
+              <span class="placeholder-label">LV-03 — Rose Petal Pillar</span>
+            </div>
+          </div>
+          <div class="candle-meta">
+            <span class="candle-name">Rose Petal Pillar</span>
+            <span class="candle-note">No. 03</span>
+          </div>
+          <p class="candle-desc">Pressed petals suspended in soft white wax.</p>
+          <span class="coming-soon-tag muted">Available Summer 2026</span>
+        </article>
+
+        <article class="candle-card">
+          <div class="img-wrap">
+            <div class="img-placeholder" data-ratio="3-4">
+              <span class="placeholder-label">LV-04 — The Vellata Botanical</span>
+            </div>
+          </div>
+          <div class="candle-meta">
+            <span class="candle-name">The Vellata Botanical</span>
+            <span class="candle-note">No. 04</span>
+          </div>
+          <p class="candle-desc">The signature candle. Herbs, smoke, a hint of resin.</p>
+          <span class="coming-soon-tag muted">Available Summer 2026</span>
+        </article>
+
+        <article class="candle-card">
+          <div class="img-wrap">
+            <div class="img-placeholder" data-ratio="3-4">
+              <span class="placeholder-label">LV-05 — Evening Herb Candle</span>
+            </div>
+          </div>
+          <div class="candle-meta">
+            <span class="candle-name">Evening Herb Candle</span>
+            <span class="candle-note">No. 05</span>
+          </div>
+          <p class="candle-desc">Rosemary, thyme, and a slow, warm flame.</p>
+          <span class="coming-soon-tag muted">Available Summer 2026</span>
+        </article>
+      </div>
+
+      <div style="margin-top:3.5rem; text-align:center;">
+        <a class="link-quiet" onclick="showPage('shop')">View the full collection &nbsp;—</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CURATED HOME OBJECTS -->
+  <section style="background:var(--cream); margin:0 calc(var(--pad-side) * -1); padding:var(--pad-section) var(--pad-side);">
+    <div class="container">
+      <div class="section-intro">
+        <span class="eyebrow">Curated · No. 02</span>
+        <h2>Objects for the Considered Home</h2>
+        <span class="divider"></span>
+        <p class="lede">Wood, linen, stone, and the patina of things found and kept. Each piece selected for its weight in a room.</p>
+      </div>
+
+      <div class="objects-grid">
+        <article class="object-card object-1">
+          <div class="img-wrap">
+            <div class="img-placeholder" data-ratio="3-2">
+              <span class="placeholder-label">LV-06 — Carved Wood Tray on Linen</span>
+            </div>
+          </div>
+          <div class="candle-meta">
+            <span class="candle-name">Carved Olivewood Tray</span>
+            <span class="candle-note">Vintage</span>
+          </div>
+        </article>
+
+        <article class="object-card object-2">
+          <div class="img-wrap">
+            <div class="img-placeholder" data-ratio="3-4">
+              <span class="placeholder-label">LV-07 — Stoneware &amp; Stems</span>
+            </div>
+          </div>
+          <div class="candle-meta">
+            <span class="candle-name">Hand-Thrown Stoneware Vessel</span>
+            <span class="candle-note">Limited</span>
+          </div>
+        </article>
+
+        <article class="object-card object-3">
+          <div class="img-wrap">
+            <div class="img-placeholder" data-ratio="4-5">
+              <span class="placeholder-label">LV-08 — Brass Candle Holders</span>
+            </div>
+          </div>
+          <div class="candle-meta">
+            <span class="candle-name">Antique Brass Holders, Pair</span>
+            <span class="candle-note">One of One</span>
+          </div>
+        </article>
+
+        <article class="object-card object-4">
+          <div class="img-wrap">
+            <div class="img-placeholder" data-ratio="3-2">
+              <span class="placeholder-label">LV-09 — Linen Table Runner</span>
+            </div>
+          </div>
+          <div class="candle-meta">
+            <span class="candle-name">Heavy Belgian Linen Runner</span>
+            <span class="candle-note">Linens</span>
+          </div>
+        </article>
+
+        <article class="object-card object-5">
+          <div class="img-wrap">
+            <div class="img-placeholder" data-ratio="16-9">
+              <span class="placeholder-label">LV-10 — Shells, Stones, Glassware</span>
+            </div>
+          </div>
+          <div class="candle-meta">
+            <span class="candle-name">Shore Objects &amp; Old Glass</span>
+            <span class="candle-note">Found</span>
+          </div>
+        </article>
+      </div>
+
+      <div style="margin-top:3.5rem; text-align:center;">
+        <a class="link-quiet" onclick="showPage('shop')">Browse home &amp; objects &nbsp;—</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- STYLING & STAGING -->
+  <section class="services-block">
+    <div class="container">
+      <div class="services-grid">
+        <div>
+          <span class="eyebrow">Services · No. 03</span>
+          <h2 style="margin-top:1rem;">Styling for the rooms that hold a life.</h2>
+          <p class="lede" style="margin-top:1.6rem;">A studio practice in atmospheric staging — for the homes you live in, the spaces you list, and the rooms that host strangers as guests.</p>
+          <ul class="services-list">
+            <li><span class="service-name">Real Estate Staging</span><span class="service-meta">By Inquiry</span></li>
+            <li><span class="service-name">Boutique Hotel Styling</span><span class="service-meta">By Inquiry</span></li>
+            <li><span class="service-name">Hospitality &amp; Restaurant Curation</span><span class="service-meta">By Inquiry</span></li>
+            <li><span class="service-name">Private Dinner Styling</span><span class="service-meta">By Inquiry</span></li>
+            <li><span class="service-name">Object Curation &amp; Sourcing</span><span class="service-meta">By Inquiry</span></li>
+            <li><span class="service-name">Open House &amp; Listing Preparation</span><span class="service-meta">By Inquiry</span></li>
+          </ul>
+          <div style="margin-top:2.4rem;">
+            <a class="btn" onclick="showPage('styling')">Explore the Studio</a>
+          </div>
+        </div>
+        <div>
+          <div class="img-placeholder" data-ratio="3-4">
+            <span class="placeholder-label">LV-11 — Styled Dining Room Vignette</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BUNDLES -->
+  <section>
+    <div class="container">
+      <div class="section-intro">
+        <span class="eyebrow">Curated Bundles · No. 04</span>
+        <h2>Composed for a Room, Ready in One Gesture</h2>
+        <span class="divider"></span>
+        <p class="lede">A small library of edited collections — for a dinner, a listing, an arrival, an evening.</p>
+      </div>
+
+      <div class="bundles-grid">
+        <article class="bundle-card">
+          <div class="img-wrap"><div class="img-placeholder" data-ratio="4-3"><span class="placeholder-label">LV-12 — Open House Bundle</span></div></div>
+          <div class="bundle-tag">For Listings</div>
+          <h3 class="bundle-name">The Open House Bundle</h3>
+          <p class="bundle-desc">Linen, candle, tray, ceramic — the language of a home that knows itself.</p>
+          <span class="coming-soon-tag">Coming Soon</span>
+        </article>
+
+        <article class="bundle-card">
+          <div class="img-wrap"><div class="img-placeholder" data-ratio="4-3"><span class="placeholder-label">LV-13 — Hotel Suite Bundle</span></div></div>
+          <div class="bundle-tag">For Hospitality</div>
+          <h3 class="bundle-name">The Hotel Suite Bundle</h3>
+          <p class="bundle-desc">A vignette for the bedside, the bath, the threshold of a guest's first hour.</p>
+          <span class="coming-soon-tag">Coming Soon</span>
+        </article>
+
+        <article class="bundle-card">
+          <div class="img-wrap"><div class="img-placeholder" data-ratio="4-3"><span class="placeholder-label">LV-14 — Dinner Table Bundle</span></div></div>
+          <div class="bundle-tag">For Gathering</div>
+          <h3 class="bundle-name">The Dinner Table Bundle</h3>
+          <p class="bundle-desc">Tapers, runner, vessels — for a slow meal among the people who matter.</p>
+          <span class="coming-soon-tag">Coming Soon</span>
+        </article>
+
+        <article class="bundle-card">
+          <div class="img-wrap"><div class="img-placeholder" data-ratio="4-3"><span class="placeholder-label">LV-15 — Candlelight Bundle</span></div></div>
+          <div class="bundle-tag">For Evenings</div>
+          <h3 class="bundle-name">The Candlelight Bundle</h3>
+          <p class="bundle-desc">A trio of botanical candles in graduated heights, on a hand-finished base.</p>
+          <span class="coming-soon-tag">Coming Soon</span>
+        </article>
+
+        <article class="bundle-card">
+          <div class="img-wrap"><div class="img-placeholder" data-ratio="4-3"><span class="placeholder-label">LV-16 — Entryway Bundle</span></div></div>
+          <div class="bundle-tag">For Arrival</div>
+          <h3 class="bundle-name">The Entryway Bundle</h3>
+          <p class="bundle-desc">A small tray, a vessel, a candle. The first impression of a considered home.</p>
+          <span class="coming-soon-tag">Coming Soon</span>
+        </article>
+
+        <article class="bundle-card">
+          <div class="img-wrap"><div class="img-placeholder" data-ratio="4-3"><span class="placeholder-label">LV-17 — Linen &amp; Table Bundle</span></div></div>
+          <div class="bundle-tag">For Setting</div>
+          <h3 class="bundle-name">The Linen &amp; Table Bundle</h3>
+          <p class="bundle-desc">Belgian linens, sourced ceramics, and the warm restraint of an old-world table.</p>
+          <span class="coming-soon-tag">Coming Soon</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- JOURNAL TEASER -->
+  <section style="background:var(--cream); margin:0 calc(var(--pad-side) * -1); padding:var(--pad-section) var(--pad-side);">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Journal · No. 05</span>
+          <h2>From the World of Luna Vellata</h2>
+        </div>
+        <a class="link-quiet" onclick="showPage('journal')">Read the journal &nbsp;—</a>
+      </div>
+
+      <div class="journal-grid">
+        <article class="journal-card">
+          <div class="img-wrap"><div class="img-placeholder" data-ratio="4-3"><span class="placeholder-label">LV-18 — On Candlelight</span></div></div>
+          <div class="journal-date">Essay · 04 min read</div>
+          <h3 class="journal-title">On the Quiet Theatre of Candlelight</h3>
+          <p class="journal-excerpt">Why we light a room slowly, and what it teaches us about the rest of the evening.</p>
+        </article>
+        <article class="journal-card">
+          <div class="img-wrap"><div class="img-placeholder" data-ratio="4-3"><span class="placeholder-label">LV-19 — Staging Notes</span></div></div>
+          <div class="journal-date">Field Notes · 06 min read</div>
+          <h3 class="journal-title">Staging a Home the Way a Hotel Welcomes a Guest</h3>
+          <p class="journal-excerpt">The small details that make a listing feel like an invitation rather than a sale.</p>
+        </article>
+        <article class="journal-card">
+          <div class="img-wrap"><div class="img-placeholder" data-ratio="4-3"><span class="placeholder-label">LV-20 — Old-World Tables</span></div></div>
+          <div class="journal-date">Studio · 05 min read</div>
+          <h3 class="journal-title">The Old-World Dinner Table, in Five Objects</h3>
+          <p class="journal-excerpt">Linen, tarnished silver, a candle, a single stem, and the slow ceremony of a long evening.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT TEASER -->
+  <section>
+    <div class="container">
+      <div class="about-grid">
+        <div>
+          <span class="eyebrow">About · No. 06</span>
+          <h2 style="margin-top:1rem;">A studio built around the quiet hours of a home.</h2>
+          <p style="margin-top:1.6rem;">Luna Vellata began as a private practice of styling rooms — for dinners, for listings, for the small ceremony of an arrival. It has become a small atelier of handmade candles, sourced objects, and curated linens, alongside a styling studio for those building atmospheric interiors of their own.</p>
+          <p>Our work is informed by old-world apartments, by the European hour before dinner, and by the slow, considered habit of placing one object well rather than ten objects nearby.</p>
+          <div style="margin-top:2rem;">
+            <a class="link-quiet" onclick="showPage('about')">Read the full story &nbsp;—</a>
+          </div>
+        </div>
+        <div>
+          <div class="img-placeholder" data-ratio="4-5">
+            <span class="placeholder-label">LV-21 — Studio Portrait / Atelier</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER / INNER CIRCLE -->
+  <section class="newsletter">
+    <div class="container-narrow">
+      <span class="eyebrow">The Inner Circle · No. 07</span>
+      <h2 style="margin-top:1rem;"><em>Early access. Quiet news.</em></h2>
+      <p class="lede" style="font-style:italic;">A private letter, twice a month — first looks at small drops, studio notes, and invitations to private dinners and styling previews.</p>
+      <form class="newsletter-form" onsubmit="handleSubscribe(event)">
+        <input type="email" placeholder="Your email address" aria-label="Email address" required />
+        <button type="submit">Subscribe &nbsp;→</button>
+      </form>
+      <p class="newsletter-note">Or <a onclick="showPage('inner-circle')" style="color:var(--candle); text-decoration:underline; text-decoration-color:rgba(212,184,136,0.3); text-underline-offset:3px;">join the full Inner Circle</a> for member-only access.</p>
+    </div>
+  </section>
+
+</div>
+
+<!-- ===================================================================
+     SHOP
+     =================================================================== -->
+<div class="page" id="page-shop">
+
+  <header class="shop-header">
+    <span class="eyebrow">The Shop</span>
+    <h1 style="margin-top:1.2rem;">A small, edited collection.</h1>
+    <p class="lede" style="font-style:italic;">Handmade candles, sourced linens, vintage objects, and curated bundles — released in small drops, never in volume.</p>
+  </header>
+
+  <nav class="category-nav">
+    <a href="#cat-candles">Handmade Candles</a>
+    <a href="#cat-decor">Home Decor</a>
+    <a href="#cat-linens">Linens</a>
+    <a href="#cat-vintage">Vintage Finds</a>
+    <a href="#cat-clothing">Vintage Clothing</a>
+    <a href="#cat-bundles">Curated Bundles</a>
+  </nav>
+
+  <!-- CANDLES -->
+  <section class="category-block" id="cat-candles">
+    <div class="container">
+      <div class="category-head">
+        <span class="eyebrow">No. 01</span>
+        <h2>Handmade Candles</h2>
+        <p class="lede">Hand-poured in small batches with embedded lavender, rose, and the soft herbs of an old garden. Slow burn. Long evenings.</p>
+        <span class="coming-soon-tag">Launching Summer 2026</span>
+      </div>
+
+      <div class="candle-grid">
+        <article class="candle-card">
+          <div class="img-wrap"><div class="img-placeholder" data-ratio="3-4"><span class="placeholder-label">LV-S01 — Lavender Taper Set</span></div></div>
+          <div class="candle-meta"><span class="candle-name">Lavender Taper Set</span><span class="candle-note">Set of 6</span></div>
+          <p class="candle-desc">Slim hand-dipped tapers, pale violet wax, soft burn.</p>
+        </article>
+        <article class="candle-card">
+          <div class="img-wrap"><div class="img-placeholder" data-ratio="3-4"><span class="placeholder-label">LV-S02 — Rose Petal Pillar</span></div></div>
+          <div class="candle-meta"><span class="candle-name">Rose Petal Pillar</span><span class="candle-note">Single</span></div>
+          <p class="candle-desc">Pressed petals suspended in soft, warm white wax.</p>
+        </article>
+        <article class="candle-card">
+          <div class="img-wrap"><div class="img-placeholder" data-ratio="3-4"><span class="placeholder-label">LV-S03 — The Vellata Botanical</span></div></div>
+          <div class="candle-meta"><span class="candle-name">The Vellata Botanical</span><span class="candle-note">Signature</span></div>
+          <p class="candle-desc">Herbs, resin, a thread of smoke. The house candle.</p>
+        </article>
+        <article class="candle-card">
+          <div class="img-wrap"><div class="img-placeholder" data-ratio="3-4"><span class="placeholder-label">LV-S04 — Evening Herb Candle</span></div></div>
+          <div class="candle-meta"><span class="candle-name">Evening Herb Candle</span><span class="candle-note">Pillar</span></div>
+          <p class="candle-desc">Rosemary, thyme, bay — for slow kitchen hours.</p>
+        </article>
+        <article class="candle-card">
+          <div class="img-wrap"><div class="img-placeholder" data-ratio="3-4"><span class="placeholder-label">LV-S05 — Soft Flame Dinner Set</span></div></div>
+          <div class="candle-meta"><span class="candle-name">Soft Flame Dinner Set</span><span class="candle-note">Set of 4</span></div>
+          <p class="candle-desc">Four tapers in graduated ivory tones for the table.</p>
+        </article>
+        <article class="candle-card">
+          <div class="img-wrap"><div class="img-placeholder" data-ratio="3-4"><span class="placeholder-label">LV-S06 — Garden Herb Votive</span></div></div>
+          <div class="candle-meta"><span class="candle-name">Garden Herb Votive</span><span class="candle-note">Small</span></div>
+          <p class="candle-desc">A small candle with hand-picked herbs for bedside light.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOME DECOR -->
+  <section class="category-block" id="cat-decor" style="background:var(--cream);">
+    <div class="container">
+      <div class="category-head">
+        <span class="eyebrow">No. 02</span>
+        <h2>Home Decor</h2>
+        <p class="lede">Wood, stone, brass, glass — objects with weight and shadow, made to settle into a room rather than perform inside it.</p>
+        <span class="coming-soon-tag">Launching Summer 2026</span>
+      </div>
+
+      <div class="candle-grid">
+        <article class="candle-card"><div class="img-wrap"><div class="img-placeholder" data-ratio="3-4"><span class="placeholder-label">LV-S07 — Olivewood Tray</span></div></div><div class="candle-meta"><span class="candle-name">Hand-Carved Olivewood Tray</span><span class="candle-note">Wood</span></div></article>
+        <article class="candle-card"><div class="img-wrap"><div class="img-placeholder" data-ratio="3-4"><span class="placeholder-label">LV-S08 — Brass Candle Holders</span></div></div><div class="candle-meta"><span class="candle-name">Antique Brass Holders</span><span class="candle-note">Pair</span></div></article>
+        <article class="candle-card"><div class="img-wrap"><div class="img-placeholder" data-ratio="3-4"><span class="placeholder-label">LV-S09 — Vintage Stoneware Bowl</span></div></div><div class="candle-meta"><span class="candle-name">Vintage Stoneware Bowl</span><span class="candle-note">One of One</span></div></article>
+        <article class="candle-card"><div class="img-wrap"><div class="img-placeholder" data-ratio="3-4"><span class="placeholder-label">LV-S10 — Cut-Glass Decanter</span></div></div><div class="candle-meta"><span class="candle-name">Cut-Glass Decanter</span><span class="candle-note">Glassware</span></div></article>
+        <article class="candle-card"><div class="img-wrap"><div class="img-placeholder" data-ratio="3-4"><span class="placeholder-label">LV-S11 — Sculptural Wood Object</span></div></div><div class="candle-meta"><span class="candle-name">Sculptural Walnut Object</span><span class="candle-note">Wood</span></div></article>
+        <article class="candle-card"><div class="img-wrap"><div class="img-placeholder" data-ratio="3-4"><span class="placeholder-label">LV-S12 — Stone &amp; Shell Set</span></div></div><div class="candle-meta"><span class="candle-name">Stone &amp; Shell Composition</span><span class="candle-note">Found</span></div></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- LINENS -->
+  <section class="category-block" id="cat-linens">
+    <div class="container">
+      <div class="category-head">
+        <span class="eyebrow">No. 03</span>
+        <h2>Linens</h2>
+        <p class="lede">Heavy Belgian and stonewashed European linens — for tables that stay set long after the meal has ended.</p>
+        <span class="coming-soon-tag">Launching Summer 2026</span>
+      </div>
+
+      <div class="candle-grid">
+        <article class="candle-card"><div class="img-wrap"><div class="img-placeholder" data-ratio="3-4"><span class="placeholder-label">LV-S13 — Belgian Linen Runner</span></div></div><div class="candle-meta"><span class="candle-name">Belgian Linen Runner</span><span class="candle-note">Natural</span></div></article>
+        <article class="candle-card"><div class="img-wrap"><div class="img-placeholder" data-ratio="3-4"><span class="placeholder-label">LV-S14 — Stonewashed Napkins</span></div></div><div class="candle-meta"><span class="candle-name">Stonewashed Napkin Set</span><span class="candle-note">Set of 6</span></div></article>
+        <article class="candle-card"><div class="img-wrap"><div class="img-placeholder" data-ratio="3-4"><span class="placeholder-label">LV-S15 — Ivory Linen Tablecloth</span></div></div><div class="candle-meta"><span class="candle-name">Ivory Linen Tablecloth</span><span class="candle-note">Large</span></div></article>
+        <article class="candle-card"><div class="img-wrap"><div class="img-placeholder" data-ratio="3-4"><span class="placeholder-label">LV-S16 — Heavy Linen Throw</span></div></div><div class="candle-meta"><span class="candle-name">Heavy Linen Throw</span><span class="candle-note">Bedroom</span></div></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- VINTAGE -->
+  <section class="category-block" id="cat-vintage" style="background:var(--cream);">
+    <div class="container">
+      <div class="category-head">
+        <span class="eyebrow">No. 04</span>
+        <h2>Vintage Finds</h2>
+        <p class="lede">One-of-one objects sourced quietly from old apartments, estate sales, and small European markets. Each piece has lived already.</p>
+        <span class="coming-soon-tag">Launching Summer 2026</span>
+      </div>
+
+      <div class="candle-grid">
+        <article class="candle-card"><div class="img-wrap"><div class="img-placeholder" data-ratio="3-4"><span class="placeholder-label">LV-S17 — Patinated Brass Bowl</span></div></div><div class="candle-meta"><span class="candle-name">Patinated Brass Bowl</span><span class="candle-note">One of One</span></div></article>
+        <article class="candle-card"><div class="img-wrap"><div class="img-placeholder" data-ratio="3-4"><span class="placeholder-label">LV-S18 — Old-World Mirror</span></div></div><div class="candle-meta"><span class="candle-name">Old Gilt Wall Mirror</span><span class="candle-note">Estate</span></div></article>
+        <article class="candle-card"><div class="img-wrap"><div class="img-placeholder" data-ratio="3-4"><span class="placeholder-label">LV-S19 — Vintage Crystal Decanter</span></div></div><div class="candle-meta"><span class="candle-name">Vintage Crystal Decanter</span><span class="candle-note">Estate</span></div></article>
+        <article class="candle-card"><div class="img-wrap"><div class="img-placeholder" data-ratio="3-4"><span class="placeholder-label">LV-S20 — Carved Pedestal</span></div></div><div class="candle-meta"><span class="candle-name">Small Carved Pedestal</span><span class="candle-note">Wood</span></div></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- VINTAGE CLOTHING -->
+  <section class="category-block" id="cat-clothing">
+    <div class="container">
+      <div class="category-head">
+        <span class="eyebrow">No. 05</span>
+        <h2><em>Vintage Clothing</em></h2>
+        <p class="lede">A quiet, separate atelier of vintage clothing — silks, linens, weighted wools — sourced with the same eye as the home. Released as a small, considered drop.</p>
+        <span class="coming-soon-tag">Coming Soon</span>
+      </div>
+
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:1.8rem; max-width:1100px; margin:3rem auto 0;">
+        <div class="img-placeholder" data-ratio="2-3"><span class="placeholder-label">LV-S21 — Vintage Silk Slip</span></div>
+        <div class="img-placeholder" data-ratio="2-3"><span class="placeholder-label">LV-S22 — Linen Day Dress</span></div>
+        <div class="img-placeholder" data-ratio="2-3"><span class="placeholder-label">LV-S23 — Weighted Wool Coat</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BUNDLES -->
+  <section class="category-block" id="cat-bundles" style="background:var(--cream);">
+    <div class="container">
+      <div class="category-head">
+        <span class="eyebrow">No. 06</span>
+        <h2>Curated Bundles</h2>
+        <p class="lede">Composed sets — for a dinner, a listing, an arrival, a guest. Each bundle a small library of objects already in conversation.</p>
+        <span class="coming-soon-tag">Launching Summer 2026</span>
+      </div>
+
+      <div class="bundles-grid">
+        <article class="bundle-card"><div class="img-wrap"><div class="img-placeholder" data-ratio="4-3"><span class="placeholder-label">LV-S24 — Open House Bundle</span></div></div><div class="bundle-tag">For Listings</div><h3 class="bundle-name">The Open House Bundle</h3><p class="bundle-desc">A composed set for staging a home that knows itself.</p></article>
+        <article class="bundle-card"><div class="img-wrap"><div class="img-placeholder" data-ratio="4-3"><span class="placeholder-label">LV-S25 — Hotel Suite Bundle</span></div></div><div class="bundle-tag">For Hospitality</div><h3 class="bundle-name">The Hotel Suite Bundle</h3><p class="bundle-desc">A vignette for a guest's first quiet hour.</p></article>
+        <article class="bundle-card"><div class="img-wrap"><div class="img-placeholder" data-ratio="4-3"><span class="placeholder-label">LV-S26 — Dinner Table Bundle</span></div></div><div class="bundle-tag">For Gathering</div><h3 class="bundle-name">The Dinner Table Bundle</h3><p class="bundle-desc">Tapers, runner, vessels. For a long, unhurried meal.</p></article>
+        <article class="bundle-card"><div class="img-wrap"><div class="img-placeholder" data-ratio="4-3"><span class="placeholder-label">LV-S27 — Candlelight Bundle</span></div></div><div class="bundle-tag">For Evenings</div><h3 class="bundle-name">The Candlelight Bundle</h3><p class="bundle-desc">Three botanical candles in graduated heights.</p></article>
+        <article class="bundle-card"><div class="img-wrap"><div class="img-placeholder" data-ratio="4-3"><span class="placeholder-label">LV-S28 — Entryway Bundle</span></div></div><div class="bundle-tag">For Arrival</div><h3 class="bundle-name">The Entryway Bundle</h3><p class="bundle-desc">Tray, vessel, candle. The first room of a considered home.</p></article>
+        <article class="bundle-card"><div class="img-wrap"><div class="img-placeholder" data-ratio="4-3"><span class="placeholder-label">LV-S29 — Vintage Object Bundle</span></div></div><div class="bundle-tag">For Collectors</div><h3 class="bundle-name">The Vintage Object Bundle</h3><p class="bundle-desc">A curated trio of one-of-one finds, hand-selected.</p></article>
+        <article class="bundle-card"><div class="img-wrap"><div class="img-placeholder" data-ratio="4-3"><span class="placeholder-label">LV-S30 — Linen &amp; Table Bundle</span></div></div><div class="bundle-tag">For Setting</div><h3 class="bundle-name">The Linen &amp; Table Bundle</h3><p class="bundle-desc">Belgian linens and sourced ceramics for the slow table.</p></article>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ===================================================================
+     STYLING & STAGING
+     =================================================================== -->
+<div class="page" id="page-styling">
+
+  <section class="styling-hero">
+    <div class="img-placeholder" data-ratio="hero">
+      <span class="placeholder-label">LV-22 — Styled Hotel Suite</span>
+    </div>
+    <div class="styling-hero-content">
+      <span class="eyebrow">Styling &amp; Staging</span>
+      <h1 style="margin:1.4rem 0; font-style:italic;">A studio practice in atmosphere.</h1>
+      <p class="lede">For homes, hotels, restaurants, and the listings that need to feel like a life is already happening inside them.</p>
+      <div style="margin-top:2.4rem;">
+        <a class="btn" onclick="showPage('contact')">Begin an Inquiry</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-intro">
+        <span class="eyebrow">Services</span>
+        <h2>What we do, quietly.</h2>
+        <span class="divider"></span>
+        <p class="lede">Each engagement begins with a slow conversation. We source, we compose, we install. We do not leave a room until it feels intentional.</p>
+      </div>
+
+      <div class="styling-services">
+        <div class="styling-service">
+          <div class="num">No. 01</div>
+          <h3>Real Estate Staging</h3>
+          <p>For luxury apartments, townhouses, and open houses. A staged home is a home that feels lived in by the right person — the person who hasn't bought it yet.</p>
+        </div>
+        <div class="styling-service">
+          <div class="num">No. 02</div>
+          <h3>Boutique Hotel Styling</h3>
+          <p>Suite styling, lobby vignettes, and atmospheric touchpoints. We work with small hotels building an interior language that lasts beyond the season.</p>
+        </div>
+        <div class="styling-service">
+          <div class="num">No. 03</div>
+          <h3>Hospitality &amp; Restaurants</h3>
+          <p>Bar shelving, tablescapes, candlelight composition. The small material decisions that decide whether a guest stays for one drink or three.</p>
+        </div>
+        <div class="styling-service">
+          <div class="num">No. 04</div>
+          <h3>Private Dinner Styling</h3>
+          <p>Tables for engagements, anniversaries, milestones, and the quiet ones. Linens, tapers, vessels, flowers — composed and installed.</p>
+        </div>
+        <div class="styling-service">
+          <div class="num">No. 05</div>
+          <h3>Object Curation &amp; Sourcing</h3>
+          <p>For clients building rooms slowly. We source vintage, sculptural, and one-of-one objects to fit the bones of a space.</p>
+        </div>
+        <div class="styling-service">
+          <div class="num">No. 06</div>
+          <h3>Commercial &amp; Atmospheric Styling</h3>
+          <p>Showrooms, ateliers, retail spaces, and brand environments. Where atmosphere is the product, alongside the product.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="process-block">
+    <div class="container">
+      <div class="section-intro">
+        <span class="eyebrow">The Process</span>
+        <h2>Slow, considered, installed.</h2>
+        <span class="divider"></span>
+      </div>
+
+      <div class="process-grid">
+        <div class="process-step"><div class="num">i.</div><h4>Inquiry</h4><p>A first conversation about the room, the use, and the feeling you want a guest to walk into.</p></div>
+        <div class="process-step"><div class="num">ii.</div><h4>Composition</h4><p>We propose a styling direction — material palette, object language, references, and a working sketch.</p></div>
+        <div class="process-step"><div class="num">iii.</div><h4>Sourcing</h4><p>Vintage, custom, and Luna Vellata pieces are selected, sourced, and prepared for the installation.</p></div>
+        <div class="process-step"><div class="num">iv.</div><h4>Installation</h4><p>We arrive, we stage, we adjust. We leave when the room feels complete — and not before.</p></div>
+      </div>
+
+      <div style="text-align:center; margin-top:4rem;">
+        <a class="btn" onclick="showPage('contact')">Begin an Inquiry</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-intro">
+        <span class="eyebrow">Selected Work</span>
+        <h2>Rooms we've lived in, briefly.</h2>
+        <span class="divider"></span>
+        <p class="lede">A small portfolio of recent and forthcoming work — staged homes, hotel suites, and dinners.</p>
+      </div>
+
+      <div class="objects-grid">
+        <article class="object-card object-1"><div class="img-wrap"><div class="img-placeholder" data-ratio="3-2"><span class="placeholder-label">LV-23 — Townhouse Living Room</span></div></div><div class="candle-meta"><span class="candle-name">Townhouse · Brooklyn</span><span class="candle-note">2026</span></div></article>
+        <article class="object-card object-2"><div class="img-wrap"><div class="img-placeholder" data-ratio="3-4"><span class="placeholder-label">LV-24 — Hotel Suite</span></div></div><div class="candle-meta"><span class="candle-name">Boutique Hotel · Hudson</span><span class="candle-note">2026</span></div></article>
+        <article class="object-card object-3"><div class="img-wrap"><div class="img-placeholder" data-ratio="4-5"><span class="placeholder-label">LV-25 — Private Dinner</span></div></div><div class="candle-meta"><span class="candle-name">Private Dinner · Manhattan</span><span class="candle-note">Spring 2026</span></div></article>
+        <article class="object-card object-4"><div class="img-wrap"><div class="img-placeholder" data-ratio="3-2"><span class="placeholder-label">LV-26 — Restaurant Bar</span></div></div><div class="candle-meta"><span class="candle-name">Restaurant Styling · Soho</span><span class="candle-note">Forthcoming</span></div></article>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ===================================================================
+     JOURNAL
+     =================================================================== -->
+<div class="page" id="page-journal">
+
+  <section class="about-hero">
+    <span class="eyebrow">Journal</span>
+    <h1 style="margin-top:1.2rem;">The world of Luna Vellata.</h1>
+    <p class="lede">Field notes, slow essays, and studio dispatches on candlelight, old apartments, the staged home, and the small ceremony of an evening.</p>
+  </section>
+
+  <section style="padding-top:0;">
+    <div class="container">
+      <article class="journal-feature">
+        <div class="img-wrap"><div class="img-placeholder" data-ratio="4-3"><span class="placeholder-label">LV-27 — Feature Essay Image</span></div></div>
+        <div>
+          <div class="journal-date">Essay · 08 min read · Issue No. 01</div>
+          <h2 style="margin-top:1.2rem; margin-bottom:1.4rem;"><em>On the Hour Before Dinner</em></h2>
+          <p style="margin-bottom:1.4rem; font-family:var(--serif); font-style:italic; font-size:1.15rem; color:var(--clay);">"In old apartments, the hour before dinner is its own small room — lit slowly, set quietly, and held a little longer than necessary."</p>
+          <p>An essay on the unhurried ritual of preparing a table — what we learn from European interiors about the soft work of welcoming someone in.</p>
+          <div style="margin-top:2rem;">
+            <a class="link-quiet">Read the essay &nbsp;—</a>
+          </div>
+        </div>
+      </article>
+
+      <div class="journal-grid">
+        <article class="journal-card"><div class="img-wrap"><div class="img-placeholder" data-ratio="4-3"><span class="placeholder-label">LV-28 — Candlelight Theatre</span></div></div><div class="journal-date">Essay · 04 min</div><h3 class="journal-title">On the Quiet Theatre of Candlelight</h3><p class="journal-excerpt">Why we light a room slowly, and what it teaches about the rest of the evening.</p></article>
+        <article class="journal-card"><div class="img-wrap"><div class="img-placeholder" data-ratio="4-3"><span class="placeholder-label">LV-29 — Staging Notes</span></div></div><div class="journal-date">Field Notes · 06 min</div><h3 class="journal-title">Staging a Home the Way a Hotel Welcomes a Guest</h3><p class="journal-excerpt">The details that make a listing feel like an invitation, not a sale.</p></article>
+        <article class="journal-card"><div class="img-wrap"><div class="img-placeholder" data-ratio="4-3"><span class="placeholder-label">LV-30 — Old-World Tables</span></div></div><div class="journal-date">Studio · 05 min</div><h3 class="journal-title">The Old-World Dinner Table, in Five Objects</h3><p class="journal-excerpt">Linen, silver, candle, stem, slow ceremony.</p></article>
+        <article class="journal-card"><div class="img-wrap"><div class="img-placeholder" data-ratio="4-3"><span class="placeholder-label">LV-31 — On Linen</span></div></div><div class="journal-date">Notes · 03 min</div><h3 class="journal-title">On Linen, and What It Asks of a Table</h3><p class="journal-excerpt">A small case for the heaviest, plainest, most expensive cloth.</p></article>
+        <article class="journal-card"><div class="img-wrap"><div class="img-placeholder" data-ratio="4-3"><span class="placeholder-label">LV-32 — Apartment Tour</span></div></div><div class="journal-date">Apartment · 07 min</div><h3 class="journal-title">Inside a Quiet Apartment, West Village</h3><p class="journal-excerpt">A short tour of a styled apartment where almost nothing happens, slowly.</p></article>
+        <article class="journal-card"><div class="img-wrap"><div class="img-placeholder" data-ratio="4-3"><span class="placeholder-label">LV-33 — Sourcing Diary</span></div></div><div class="journal-date">Diary · 05 min</div><h3 class="journal-title">A Sourcing Diary: Brass, Stone, and a Single Old Bowl</h3><p class="journal-excerpt">From an estate in upstate New York, an account of what we found and kept.</p></article>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ===================================================================
+     ABOUT
+     =================================================================== -->
+<div class="page" id="page-about">
+
+  <section class="about-hero">
+    <span class="eyebrow">About</span>
+    <h1 style="margin-top:1.2rem;">Luna Vellata.</h1>
+    <p class="lede">A small atelier of handmade objects and a styling studio for atmospheric interiors — for homes, hotels, and the rooms in between.</p>
+  </section>
+
+  <div class="about-portrait">
+    <div class="img-placeholder" data-ratio="16-9">
+      <span class="placeholder-label">LV-34 — Founder / Studio Portrait</span>
+    </div>
+  </div>
+
+  <div class="about-text-block">
+    <p>Luna Vellata is a studio built around the quiet hours of a home. It began as a private practice — small dinners, friends' apartments, the staging of a few listings — and grew into a small library of objects and a working practice in atmospheric interiors.</p>
+    <p>The work moves between two rooms. In one, we hand-pour candles with embedded botanicals, source linens and one-of-one vintage finds, and compose curated bundles for the dinners, listings, and arrivals that fill a year. In the other, we stage spaces — homes, hotels, restaurants — for the people who will live, host, and sell inside them.</p>
+
+    <div class="pull-quote">
+      "We believe a room is the slowest form of self-portrait. We are interested in the rooms a person grows older inside."
+    </div>
+
+    <p>We are guided by an old-world sensibility — by European apartments, by candlelight and weighted linen, by the editorial restraint of a single object placed exactly. We avoid clutter. We avoid trends. We avoid the loudness of new things pretending to be old.</p>
+    <p>Luna Vellata is, in the end, a small studio with a long quiet ambition: to make the rooms of a life feel composed, intentional, and entirely yours.</p>
+  </div>
+
+  <section style="margin-top:var(--pad-section);">
+    <div class="container">
+      <div class="section-intro">
+        <span class="eyebrow">Our Values</span>
+        <h2>Restraint, atmosphere, the slow choice.</h2>
+        <span class="divider"></span>
+      </div>
+      <div class="values-grid">
+        <div class="value-item"><h4>Restraint</h4><p>The room is finished when nothing else can be removed. Composition before quantity.</p></div>
+        <div class="value-item"><h4>Atmosphere</h4><p>We design for the light an hour from now, and the feeling a guest will carry home.</p></div>
+        <div class="value-item"><h4>Material</h4><p>Linen, wood, stone, brass, wax, candlelight. The honest substances of an old apartment.</p></div>
+        <div class="value-item"><h4>Symmetry &amp; Negative Space</h4><p>A pair, a single, a deliberate emptiness. We compose like a still life, not a feed.</p></div>
+        <div class="value-item"><h4>Quiet Sourcing</h4><p>Estates, small workshops, slow markets, and conversations. Nothing in volume.</p></div>
+        <div class="value-item"><h4>The Long Object</h4><p>We work with pieces that will look better in ten years than they do today.</p></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ===================================================================
+     CONTACT
+     =================================================================== -->
+<div class="page" id="page-contact">
+
+  <section class="contact-hero">
+    <span class="eyebrow">Contact</span>
+    <h1 style="margin-top:1.2rem;">A slow conversation.</h1>
+    <p class="lede">For styling inquiries, hospitality projects, real estate staging, or trade and wholesale — write us a line. We answer thoughtfully, not quickly.</p>
+  </section>
+
+  <div class="contact-grid">
+    <form class="contact-form" onsubmit="handleContact(event)" name="contact" method="POST" data-netlify="true">
+      <input type="hidden" name="form-name" value="contact" />
+      <div class="form-group">
+        <label for="c-name">Name</label>
+        <input id="c-name" name="name" type="text" required />
+      </div>
+      <div class="form-group">
+        <label for="c-email">Email</label>
+        <input id="c-email" name="email" type="email" required />
+      </div>
+      <div class="form-group">
+        <label for="c-type">Inquiry Type</label>
+        <select id="c-type" name="inquiry-type">
+          <option>Real Estate Staging</option>
+          <option>Hotel / Hospitality Styling</option>
+          <option>Private Dinner Styling</option>
+          <option>Object Curation &amp; Sourcing</option>
+          <option>Press &amp; Editorial</option>
+          <option>Wholesale &amp; Trade</option>
+          <option>General Inquiry</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="c-message">Tell us about the space</label>
+        <textarea id="c-message" name="message" rows="5" required></textarea>
+      </div>
+      <div>
+        <button type="submit" class="btn">Send Inquiry</button>
+      </div>
+    </form>
+
+    <aside class="contact-info">
+      <div class="contact-info-item">
+        <span class="eyebrow">Studio</span>
+        <p>By appointment, New York</p>
+      </div>
+      <div class="contact-info-item">
+        <span class="eyebrow">Inquiries</span>
+        <p>hello@lunavellata.com</p>
+      </div>
+      <div class="contact-info-item">
+        <span class="eyebrow">Trade &amp; Press</span>
+        <p>studio@lunavellata.com</p>
+      </div>
+      <div class="contact-info-item">
+        <span class="eyebrow">Instagram</span>
+        <p><a href="https://www.instagram.com/lunavellata/" target="_blank" rel="noopener" style="border-bottom:0.5px solid var(--clay); padding-bottom:2px;">@lunavellata</a></p>
+      </div>
+      <div class="contact-info-item">
+        <span class="eyebrow">Response</span>
+        <p style="font-family:var(--serif); font-style:italic; color:var(--clay);">Within five business days.</p>
+      </div>
+    </aside>
+  </div>
+
+</div>
+
+<!-- ===================================================================
+     INNER CIRCLE
+     =================================================================== -->
+<div class="page" id="page-inner-circle">
+
+  <section class="inner-hero">
+    <span class="eyebrow">Membership</span>
+    <h1>The Inner Circle.</h1>
+    <p class="lede">A small, private membership for those who want first access — to drops, to dinners, to the styled rooms we don't show publicly.</p>
+  </section>
+
+  <div class="benefits-grid">
+    <div class="benefit"><div class="num">i.</div><h4>First Access to Drops</h4><p>Members are notified — and able to purchase — before every small Luna Vellata release, including limited candles and one-of-one vintage finds.</p></div>
+    <div class="benefit"><div class="num">ii.</div><h4>Private Dinners &amp; Previews</h4><p>Invitations to seasonal styled dinners, studio previews, and the unannounced gatherings we keep small on purpose.</p></div>
+    <div class="benefit"><div class="num">iii.</div><h4>The Long Letter</h4><p>A members-only twice-monthly letter — essays, sourcing notes, behind-the-scenes from the studio, and forthcoming work.</p></div>
+    <div class="benefit"><div class="num">iv.</div><h4>Styling Consultation Credit</h4><p>An annual consultation credit toward styling, sourcing, or staging — available to all members in good standing.</p></div>
+    <div class="benefit"><div class="num">v.</div><h4>Trade Pricing on Bundles</h4><p>Member pricing on Luna Vellata bundles and select objects, with priority on limited and one-of-one pieces.</p></div>
+    <div class="benefit"><div class="num">vi.</div><h4>A Quieter Door</h4><p>A private inquiry line for member projects — dinners, hostings, weddings, real estate. The Inner Circle is where the studio works most slowly.</p></div>
+  </div>
+
+  <section style="background:var(--cream); margin:0 calc(var(--pad-side) * -1); padding:var(--pad-section) var(--pad-side); text-align:center;">
+    <div class="container-narrow">
+      <span class="eyebrow">Apply</span>
+      <h2 style="margin-top:1.2rem;"><em>The Inner Circle opens in small intakes.</em></h2>
+      <p class="lede" style="margin:1.4rem auto 2.6rem;">We accept members in small groups, several times a year. Begin with a short note about the rooms you keep — and the ones you'd like to.</p>
+      <a class="btn" onclick="showPage('contact')">Begin an Application</a>
+    </div>
+  </section>
+
+</div>
+
+</main>
+
+<!-- ===================================================================
+     FOOTER
+     =================================================================== -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a class="nav-logo" onclick="showPage('home')">Luna Vellata</a>
+      <p>A small atelier of handmade objects and a studio practice in atmospheric styling — for homes, hotels, and the rooms in between.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Shop</h5>
+      <ul>
+        <li><a onclick="showPage('shop')">Handmade Candles</a></li>
+        <li><a onclick="showPage('shop')">Home Decor</a></li>
+        <li><a onclick="showPage('shop')">Linens</a></li>
+        <li><a onclick="showPage('shop')">Vintage Finds</a></li>
+        <li><a onclick="showPage('shop')">Vintage Clothing</a></li>
+        <li><a onclick="showPage('shop')">Curated Bundles</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Studio</h5>
+      <ul>
+        <li><a onclick="showPage('styling')">Styling &amp; Staging</a></li>
+        <li><a onclick="showPage('journal')">Journal</a></li>
+        <li><a onclick="showPage('about')">About</a></li>
+        <li><a onclick="showPage('inner-circle')">Inner Circle</a></li>
+        <li><a onclick="showPage('contact')">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Quiet News</h5>
+      <ul>
+        <li><a href="https://www.instagram.com/lunavellata/" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a onclick="showPage('inner-circle')">Inner Circle</a></li>
+        <li><a onclick="showPage('contact')">Trade &amp; Press</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© Luna Vellata · MMXXVI</span>
+    <span style="font-family:var(--serif); font-style:italic;">A small studio, slow on purpose.</span>
+  </div>
+</footer>
+
+<script>
+/* =========================================================
+   PAGE ROUTING
+   ========================================================= */
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const target = document.getElementById('page-' + name);
+  if (target) target.classList.add('active');
+
+  // active state on nav
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  const active = document.querySelector('.nav-links a[data-page="' + name + '"]');
+  if (active) active.classList.add('active');
+
+  // close mobile nav
+  document.getElementById('navLinks').classList.remove('open');
+  document.getElementById('navToggle').classList.remove('open');
+
+  // scroll to top
+  window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
+
+  // re-run scroll reveal
+  setTimeout(initReveal, 50);
+}
+
+/* =========================================================
+   NAV SCROLL STATE
+   ========================================================= */
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 40) nav.classList.add('scrolled');
+  else nav.classList.remove('scrolled');
+});
+
+/* =========================================================
+   MOBILE NAV TOGGLE
+   ========================================================= */
+const navToggle = document.getElementById('navToggle');
+const navLinks  = document.getElementById('navLinks');
+navToggle.addEventListener('click', () => {
+  navLinks.classList.toggle('open');
+  navToggle.classList.toggle('open');
+});
+
+/* =========================================================
+   SCROLL REVEAL
+   ========================================================= */
+function initReveal() {
+  const els = document.querySelectorAll('.page.active .candle-card, .page.active .object-card, .page.active .bundle-card, .page.active .journal-card, .page.active .section-intro, .page.active .section-head, .page.active .styling-service, .page.active .process-step, .page.active .benefit, .page.active .value-item, .page.active .about-text-block, .page.active .journal-feature');
+  els.forEach(el => el.classList.add('reveal'));
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+  els.forEach(el => io.observe(el));
+}
+
+/* =========================================================
+   FORM HANDLERS (graceful — Netlify will take real submissions)
+   ========================================================= */
+function handleSubscribe(e) {
+  e.preventDefault();
+  const form = e.target;
+  const email = form.querySelector('input[type=email]').value;
+  form.innerHTML = '<p style="font-family:var(--serif); font-style:italic; color:var(--candle); padding:1rem 0;">Welcome. We will write to you soon.</p>';
+}
+
+function handleContact(e) {
+  // Netlify Forms will handle the actual submission since data-netlify="true" is set.
+  // This handler can be removed if you prefer the default post behavior.
+}
+
+/* =========================================================
+   SMOOTH ANCHOR LINKS (Shop category nav)
+   ========================================================= */
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('a[href^="#"]');
+  if (!a) return;
+  const id = a.getAttribute('href').slice(1);
+  const el = document.getElementById(id);
+  if (el) {
+    e.preventDefault();
+    const y = el.getBoundingClientRect().top + window.scrollY - 80;
+    window.scrollTo({ top: y, behavior: 'smooth' });
+  }
+});
+
+/* =========================================================
+   INIT
+   ========================================================= */
+window.addEventListener('load', () => {
+  initReveal();
+});
+
+</script>
+</body>
+</html>
